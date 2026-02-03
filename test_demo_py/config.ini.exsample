@@ -1,0 +1,21 @@
+[line-bot]
+channel_access_token =
+channel_secret =
+my_line_id =
+end_point =
+line_login_id =
+line_login_secret =
+my_phone =
+[openai]
+openai_api_key =
+openai_model = gpt-4.1-mini
+
+[gemini]
+gemini_api_key =
+gemini_model = gemini-1.5
+
+[database]
+host = localhost
+user = 
+password = 
+database = testdb

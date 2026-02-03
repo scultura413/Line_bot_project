@@ -1,0 +1,32 @@
+# ===== Secrets / Env =====
+.env
+.env.*
+
+# ===== Python =====
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== Editor / IDE =====
+.vscode/
+.idea/
+
+# ===== Logs =====
+*.log
+
+# ===== Build / Dist =====
+build/              
+dist/
+*.egg-info/
+.eggs/ 
+pip-wheel-metadata/
+__pypackages__/

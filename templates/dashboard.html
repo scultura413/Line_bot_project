@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ESG Dashboard</title>
+  <style>
+    body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;margin:24px;line-height:1.5}
+    .card{max-width:760px;border:1px solid #ddd;border-radius:14px;padding:18px 18px;margin:auto}
+    .title{font-size:20px;font-weight:700;margin:0 0 8px}
+    .muted{color:#666}
+    .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+    .pill{border:1px solid #ddd;border-radius:999px;padding:6px 10px}
+    .bar{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
+    .err{background:#fff3f3;border:1px solid #ffd1d1;padding:12px;border-radius:12px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="title">ESG 風險分析 Dashboard</div>
+
+    {% if not ok %}
+      <div class="err">
+        <div><b>⚠️ 無法顯示</b></div>
+        <div class="muted" style="margin-top:6px;">{{ error }}</div>
+      </div>
+      <p class="muted" style="margin-top:12px;">
+        範例：<code>/dashboard?company=1102</code>
+      </p>
+    {% else %}
+      <div class="muted">公司：<b>{{ company_code }}</b>（{{ company_name }}）</div>
+
+      <div class="row">
+        <div class="pill">年度：<b>{{ report_year }}</b></div>
+        {% if score is not none %}
+          <div class="pill">總分：<b>{{ "%.2f"|format(score) }}</b> / 100</div>
+          <div class="pill">{{ level.emoji }} 風險等級：<b>{{ level.level }}</b></div>
+        {% else %}
+          <div class="pill">總分：<b>（無資料/格式異常）</b></div>
+        {% endif %}
+      </div>
+
+      {% if bar %}
+        <p style="margin-top:14px;">風險條：</p>
+        <div class="bar">[{{ bar }}]</div>
+      {% endif %}
+
+      <hr style="margin:18px 0;border:none;border-top:1px solid #eee" />
+
+      <div class="muted">
+        這頁目前是 Demo 版：後續你可以把 DB 的其他欄位（ESG category、SASB topic、evidence…）逐步加進來變成真正的 Dashboard。
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
